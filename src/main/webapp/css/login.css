@@ -1,0 +1,151 @@
+body{
+    margin:0;
+    font-family:'Inter','Segoe UI',Arial,sans-serif;
+    background:#F8FAFF;
+    color:#0F172A;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 90px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { display: flex; align-items: center; }
+.logo svg { height: 75px; width: auto; display: block; }
+/* Form Card */
+form{
+    width:420px;
+    padding:35px;
+
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    background:white;
+    border:1px solid #E2E8F0;
+    border-radius:16px;
+
+    box-shadow:
+        0 4px 16px rgba(37,99,235,0.08),
+        0 1px 4px rgba(15,23,42,0.05);
+}
+
+/* Heading */
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0F172A;
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:13px 14px;
+
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+
+    background:white;
+    color:#334155;
+
+    font-size:14px;
+    font-family:'Inter','Segoe UI',Arial,sans-serif;
+
+    outline:none;
+    box-sizing:border-box;
+    transition:all .25s ease;
+
+    margin-bottom:15px;
+}
+
+input:hover{
+    border-color:#60A5FA;
+}
+
+input:focus{
+    border-color:#2563EB;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:13px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#2563EB;
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:all .25s ease;
+
+    box-sizing:border-box;
+}
+
+button:hover{
+    background:#1D4ED8;
+    transform:translateY(-1px);
+    box-shadow:0 6px 16px rgba(37,99,235,0.25);
+}
+
+/* Links */
+a{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+
+    margin-top:16px;
+
+    color:#2563EB;
+    font-size:14px;
+    font-weight:500;
+
+    transition:.2s;
+}
+
+a:hover{
+    color:#1D4ED8;
+    text-decoration:underline;
+}
+
+/* Labels */
+label{
+    display:block;
+    margin-bottom:6px;
+
+    color:#475569;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* Mobile */
+@media(max-width:500px){
+
+    form{
+        width:90%;
+        padding:25px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+}

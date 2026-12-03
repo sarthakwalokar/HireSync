@@ -1,0 +1,236 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #f6f8fc;
+    color: #111827;
+}
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:15px 20px;
+    border-radius:8px;
+    color:white;
+    font-weight:600;
+    z-index:9999;
+    opacity:1;
+    transition:opacity .5s ease;
+    animation:fadeIn .4s ease;
+}
+
+.success{
+    background:#22c55e;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 30px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* LEFT - LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo svg {
+    height: 80px;
+    width: auto;
+    display: block;
+}
+
+/* CENTER - WELCOME */
+.navbar h3 {
+    font-size: 14px;
+    padding: 6px 14px;
+    position:fixed;
+    
+    right:200px;
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 999px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* RIGHT - SETTINGS */
+.settings-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.settings-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.settings-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* dropdown */
+.settings-menu {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: white;
+    width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 999;
+}
+
+.settings-menu a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #111827;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.settings-menu a:hover {
+    background: #f3f4f6;
+}
+
+/* ===== DASHBOARD CONTAINER ===== */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ===== STATS ===== */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #eef0f5;
+    transition: 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 8px;
+    color: #2563eb;
+}
+
+/* ===== CARDS GRID ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* ===== DASHBOARD CARD ===== */
+.dashboard-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #eef0f5;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    border-color: #2563eb;
+}
+
+/* glow effect */
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(37,99,235,0.08);
+    border-radius: 50%;
+    top: -40px;
+    right: -40px;
+}
+
+.dashboard-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* special hover for logout card (if last card still logout) */
+.dashboard-card:last-child:hover {
+    border-color: #ef4444;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .navbar h3 {
+        order: 3;
+    }
+
+    .settings-wrapper {
+        order: 2;
+    }
+}
